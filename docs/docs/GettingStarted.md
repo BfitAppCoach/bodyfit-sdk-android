@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.0.0")
+    implementation("kr.bfit:bodyfit-sdk:1.0.1")
 }
 ```
 
@@ -65,7 +65,7 @@ your project:
 
 ```kotlin
 dependencies {
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:<lifecycle version>")
 }
 ```
 

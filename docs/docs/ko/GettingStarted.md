@@ -37,7 +37,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.0.0")
+    implementation("kr.bfit:bodyfit-sdk:1.0.1")
 }
 ```
 
@@ -65,7 +65,7 @@ SDK 가 Kotlin 코루틴을 함께 가져오므로 따로 추가하지 않아도
 
 ```kotlin
 dependencies {
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:<lifecycle 버전>")
 }
 ```
 

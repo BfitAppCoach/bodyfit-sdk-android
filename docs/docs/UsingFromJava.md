@@ -60,11 +60,12 @@ The SDK doesn't request permissions; request them before you scan or measure. Se
 [Request Bluetooth permissions](GettingStarted.md#request-bluetooth-permissions) for which permissions you
 need on each Android version.
 
-Register the permission launcher in `onCreate`, not in a field initializer. A field initializer works, but
-with `-Xlint:all`, JDK 21 and later warn about it (`this-escape`).
+This example registers the permission launcher in `onCreate`. A field initializer also works, but on JDK 21
+and later, javac's `-Xlint:all` warns about it (`this-escape`).
 
-This screen also responds to the errors that stop a scan: it asks the person to turn on Bluetooth, asks for
-the permissions again, or opens the location settings.
+The "Find my scale" button requests the permissions and starts scanning when they're granted. This screen
+also responds to the errors that stop a scan: it asks the person to turn on Bluetooth, asks for the
+permissions again, or opens the location settings.
 
 ```java
 import android.Manifest;
@@ -74,6 +75,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -88,12 +91,20 @@ public class MeasureActivity extends AppCompatActivity {
     private ActivityResultLauncher<Intent> enableBluetooth;
     private ScaleViewModel viewModel;
     private TextView statusText;
+    private LinearLayout content;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Button findButton = new Button(this);
+        findButton.setText("Find my scale");
+        findButton.setOnClickListener(view -> onFindMyScaleClicked());
         statusText = new TextView(this);
-        setContentView(statusText);
+        content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.addView(findButton);
+        content.addView(statusText);
+        setContentView(content);
 
         viewModel = new ViewModelProvider(this).get(ScaleViewModel.class);
         viewModel.getStatus().observe(this, statusText::setText);
@@ -104,7 +115,7 @@ public class MeasureActivity extends AppCompatActivity {
             }
         });
 
-        // Register in onCreate, not in a field initializer.
+        // Registered in onCreate to avoid javac's this-escape warning.
         requestPermissions = registerForActivityResult(
                 new ActivityResultContracts.RequestMultiplePermissions(),
                 results -> {
@@ -120,6 +131,10 @@ public class MeasureActivity extends AppCompatActivity {
         enableBluetooth = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        // Bluetooth is on now. Scan again.
+                        viewModel.startScanning();
+                    }
                 });
     }
 
@@ -180,6 +195,7 @@ public class MeasureActivity extends AppCompatActivity {
 - On Android 12 and later, `ACTION_REQUEST_ENABLE` needs the `BLUETOOTH_CONNECT` permission. The SDK reports
   `BLUETOOTH_OFF` only when your app has the permissions, so after that error you can ask right away.
 - `LOCATION_OFF` happens only on Android 11 and earlier.
+- When the person turns on Bluetooth, the result is `RESULT_OK`, and the screen scans again.
 
 ## Find a scale
 
@@ -210,7 +226,9 @@ import kr.bfit.bodyfit.ScanListener;
 public class ScaleViewModel extends AndroidViewModel {
     private final Bodyfit bodyfit;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final List<FoundScale> scales = new ArrayList<>();
+    private final List<FoundScale> found = new ArrayList<>();
+    private final MutableLiveData<List<FoundScale>> scales = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<String> pickedScaleId = new MutableLiveData<>();
     private final MutableLiveData<String> status = new MutableLiveData<>("");
     private final MutableLiveData<BodyfitError> error = new MutableLiveData<>();
     private BodyfitTask scan;
@@ -224,6 +242,15 @@ public class ScaleViewModel extends AndroidViewModel {
         return status;
     }
 
+    public LiveData<List<FoundScale>> getScales() {
+        return scales;
+    }
+
+    // The scaleId of the scale the person picked. null until then.
+    public LiveData<String> getPickedScaleId() {
+        return pickedScaleId;
+    }
+
     // The error that stopped the scan. null after clearError().
     public LiveData<BodyfitError> getError() {
         return error;
@@ -235,12 +262,14 @@ public class ScaleViewModel extends AndroidViewModel {
 
     public void startScanning() {
         stopScanning();
-        scales.clear();
+        found.clear();
+        scales.setValue(new ArrayList<>(found));
         scan = bodyfit.startScan(new ScanListener() {
             @Override
             public void onFound(@NonNull FoundScale scale) {
-                scales.add(scale);
-                status.setValue(scales.size() + " scales found");
+                found.add(scale);
+                scales.setValue(new ArrayList<>(found));
+                status.setValue(found.size() + " scales found");
             }
 
             @Override
@@ -251,6 +280,12 @@ public class ScaleViewModel extends AndroidViewModel {
         });
         // Scanning doesn't stop by itself. Stop after 30 seconds.
         handler.postDelayed(this::stopScanning, 30_000);
+    }
+
+    // When the person picks a scale:
+    public void pick(FoundScale scale) {
+        stopScanning();
+        pickedScaleId.setValue(scale.getScaleId());
     }
 
     // When the person picks a scale, or after 30 seconds:
@@ -271,6 +306,24 @@ public class ScaleViewModel extends AndroidViewModel {
 
 After you cancel the task, no more listener methods are called. Cancelling isn't an error, so `onFailed`
 isn't called either.
+
+Show the scales, and call `pick()` when the person taps one. `pick()` stops scanning and keeps the scale's
+`scaleId` for the measurement. In `MeasureActivity.onCreate()`:
+
+```java
+LinearLayout scaleButtons = new LinearLayout(this);
+scaleButtons.setOrientation(LinearLayout.VERTICAL);
+content.addView(scaleButtons);
+viewModel.getScales().observe(this, scales -> {
+    scaleButtons.removeAllViews();
+    for (FoundScale scale : scales) {
+        Button button = new Button(this);
+        button.setText(scale.getScaleId());
+        button.setOnClickListener(view -> viewModel.pick(scale));
+        scaleButtons.addView(button);
+    }
+});
+```
 
 ## Measure a person
 
@@ -302,6 +355,7 @@ import kr.bfit.bodyfit.Sex;
 public class MeasureViewModel extends AndroidViewModel {
     private final Bodyfit bodyfit;
     private final MutableLiveData<String> status = new MutableLiveData<>("");
+    private final MutableLiveData<Boolean> measuring = new MutableLiveData<>(false);
     private BodyfitTask measurement;
 
     public MeasureViewModel(@NonNull Application application) {
@@ -313,7 +367,16 @@ public class MeasureViewModel extends AndroidViewModel {
         return status;
     }
 
+    // true from measure() until the measurement ends or stop() is called.
+    public LiveData<Boolean> getMeasuring() {
+        return measuring;
+    }
+
     public void measure(String scaleId) {
+        if (Boolean.TRUE.equals(measuring.getValue())) {
+            return;
+        }
+        measuring.setValue(true);
         // Height in cm, age, sex.
         Profile profile = new Profile(172, 35, Sex.MALE);
         measurement = bodyfit.startMeasure(scaleId, profile, new MeasureListener() {
@@ -324,16 +387,23 @@ public class MeasureViewModel extends AndroidViewModel {
 
             @Override
             public void onFailed(@NonNull BodyfitError error) {
+                measuring.setValue(false);
                 status.setValue("Measurement failed: " + error);
             }
         });
     }
 
-    @Override
-    protected void onCleared() {
+    public void stop() {
         if (measurement != null) {
             measurement.cancel();
+            measurement = null;
         }
+        measuring.setValue(false);
+    }
+
+    @Override
+    protected void onCleared() {
+        stop();
     }
 
     private void handle(MeasureEvent event) {
@@ -346,11 +416,13 @@ public class MeasureViewModel extends AndroidViewModel {
             status.setValue(String.format(Locale.US, "%." + Metric.WEIGHT.getDecimalPlaces() + "f kg%s", weight.getKg(), settled));
         } else if (event instanceof MeasureEvent.Done) {
             MeasureEvent.Done done = (MeasureEvent.Done) event;
+            measuring.setValue(false);
             BodyResult result = done.getResult();
             status.setValue(ResultText.describe(result));
             save(done.getRecord());
         } else if (event instanceof MeasureEvent.Rejected) {
             MeasureEvent.Rejected rejected = (MeasureEvent.Rejected) event;
+            measuring.setValue(false);
             CalculationError reason = rejected.getError();
             SealedRecord record = rejected.getRecord();
             status.setValue(String.format(Locale.US, "%." + Metric.WEIGHT.getDecimalPlaces() + "f kg, no body composition: %s", record.getWeightKg(), reason));
@@ -364,6 +436,23 @@ public class MeasureViewModel extends AndroidViewModel {
 }
 ```
 
+In `MeasureActivity.onCreate()`, get a `MeasureViewModel` too, keep it in a `measureViewModel` field, and
+start measuring with the picked scale's `scaleId`:
+
+```java
+measureViewModel = new ViewModelProvider(this).get(MeasureViewModel.class);
+measureViewModel.getStatus().observe(this, statusText::setText);
+Button measureButton = new Button(this);
+measureButton.setText("Start measuring");
+measureButton.setOnClickListener(view -> {
+    String scaleId = viewModel.getPickedScaleId().getValue();
+    if (scaleId != null) {
+        measureViewModel.measure(scaleId);
+    }
+});
+content.addView(measureButton);
+```
+
 ## Handle the events
 
 `MeasureEvent` has four kinds of events. `handle()` above checks each with `instanceof`, and reads its
@@ -374,6 +463,35 @@ Kotlin properties become getters in Java: `kg` is `getKg()`, and `stable` is `ge
 
 `MeasureEvent` and `CalculationOutcome` are sealed. With Java 21 or later, you can use a pattern `switch`
 over them without a `default` branch.
+
+## Keep the screen on and stop in the background
+
+Keep the screen on while a measurement runs, and stop the measurement when your app goes to the background.
+[Showing Measurement Progress](ShowingMeasurementProgress.md) explains why. `MeasureViewModel` above tells
+whether a measurement is running through `getMeasuring()`. In `MeasureActivity.onCreate()`:
+
+```java
+measureViewModel.getMeasuring().observe(this, measuring -> {
+    if (measuring) {
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    } else {
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+});
+```
+
+Stop the measurement in `onStop()`, unless the Activity is only being recreated for a configuration change
+such as rotation:
+
+```java
+@Override
+protected void onStop() {
+    super.onStop();
+    if (!isChangingConfigurations()) {
+        measureViewModel.stop();
+    }
+}
+```
 
 ## Read the result
 
