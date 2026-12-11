@@ -1,0 +1,19 @@
+Bodyfit SDK License
+
+Copyright (c) 2026 Nanosoft Co., Ltd. All rights reserved.
+
+1. Permitted use
+   You may use the Bodyfit SDK, free of charge, to develop applications
+   that work with Bodyfit devices, and you may distribute the SDK as part
+   of those applications.
+
+2. Restrictions
+   You may not:
+   (a) reverse engineer, decompile, or disassemble the SDK, or attempt to
+       derive its source code, algorithms, or data;
+   (b) modify the SDK or create derivative works of it;
+   (c) distribute the SDK on its own, separately from your application.
+
+3. Ownership
+   The SDK is licensed, not sold. Nanosoft Co., Ltd. retains all rights in
+   the SDK that are not expressly granted in this license.

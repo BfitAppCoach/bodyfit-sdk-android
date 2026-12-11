@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "kr.bfit",
+    "module": "bodyfit-sdk",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bodyfit-sdk-1.0.0.aar",
+          "url": "bodyfit-sdk-1.0.0.aar",
+          "size": 563990,
+          "sha512": "12bfc80bf8a918484ab3333024fca3444ba7d3cc862c79923ac5195b8e15bd50c1b81f1969e1630e7ddfcad8bed67cd9675433a993252555a95cf4283cd01273",
+          "sha256": "44c43277cecd840043bf367678ec94dbcc666f0e48d023ec52aa5ba66c2a55ab",
+          "sha1": "98cf1c5e5b0b91276b7bbf75bacb1ac971cc9dfd",
+          "md5": "0359100bfd6aca17504a69cf2d47dd02"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bodyfit-sdk-1.0.0.aar",
+          "url": "bodyfit-sdk-1.0.0.aar",
+          "size": 563990,
+          "sha512": "12bfc80bf8a918484ab3333024fca3444ba7d3cc862c79923ac5195b8e15bd50c1b81f1969e1630e7ddfcad8bed67cd9675433a993252555a95cf4283cd01273",
+          "sha256": "44c43277cecd840043bf367678ec94dbcc666f0e48d023ec52aa5ba66c2a55ab",
+          "sha1": "98cf1c5e5b0b91276b7bbf75bacb1ac971cc9dfd",
+          "md5": "0359100bfd6aca17504a69cf2d47dd02"
+        }
+      ]
+    }
+  ]
+}
