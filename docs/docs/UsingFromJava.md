@@ -199,9 +199,10 @@ public class MeasureActivity extends AppCompatActivity {
 
 ## Find a scale
 
-`startScan()` reports each scale once through `ScanListener.onFound`. Scanning has no time limit: it
-continues until you cancel the `BodyfitTask`. `BodyfitError.NOT_FOUND` applies only to measuring, so stop
-scanning yourself — for example, when the person picks a scale, or after 30 seconds.
+`startScan()` reports each scale once through `ScanListener.onFound`, unless you pass `true` for
+`reportsWeightChanges`. Scanning has no time limit: it continues until you cancel the `BodyfitTask`.
+`BodyfitError.NOT_FOUND` applies only to measuring, so stop scanning yourself — for example, when the person
+picks a scale, or after 30 seconds.
 
 Keep the tasks in a `ViewModel`, so that rotating the screen doesn't stop them, and cancel them in
 `onCleared()`, when the screen closes. A `Handler` stops the scan after 30 seconds. `stopScanning()` and

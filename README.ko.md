@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.1.0")
+    implementation("kr.bfit:bodyfit-sdk:1.2.0")
 }
 ```
 

@@ -197,9 +197,10 @@ public class MeasureActivity extends AppCompatActivity {
 
 ## 바디핏 찾기
 
-`startScan()` 은 찾은 바디핏을 하나씩 한 번만 `ScanListener.onFound` 로 알려 줍니다. 찾기에는 시간 제한이
-없어서, `BodyfitTask` 를 취소할 때까지 계속 찾습니다. `BodyfitError.NOT_FOUND` 는 측정에만 해당하므로,
-찾기는 앱이 직접 멈춰야 합니다. 예를 들어 사용자가 바디핏을 고르거나 30초가 지나면 멈춥니다.
+`startScan()` 은 찾은 바디핏을 하나씩 한 번만 `ScanListener.onFound` 로 알려 줍니다(`reportsWeightChanges` 에
+`true` 를 넘기면 무게가 바뀔 때마다 다시 알려 줍니다). 찾기에는 시간 제한이 없어서, `BodyfitTask` 를 취소할
+때까지 계속 찾습니다. `BodyfitError.NOT_FOUND` 는 측정에만 해당하므로, 찾기는 앱이 직접 멈춰야 합니다.
+예를 들어 사용자가 바디핏을 고르거나 30초가 지나면 멈춥니다.
 
 작업은 `ViewModel` 에 두어 화면을 돌려도 멈추지 않게 하고, 화면을 닫을 때인 `onCleared()` 에서 취소하세요.
 30초 뒤에는 `Handler` 가 찾기를 멈춥니다. `stopScanning()` 과 `onFailed` 가 이 타이머를 지우므로, 앞선

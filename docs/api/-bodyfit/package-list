@@ -40,10 +40,10 @@ $dokka.location:kr.bfit.bodyfit/Bodyfit/Bodyfit/#android.content.Context#java.ut
 $dokka.location:kr.bfit.bodyfit/Bodyfit/calculate/#kr.bfit.bodyfit.SealedRecord#kr.bfit.bodyfit.Profile/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/calculate.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/findWifiNetworks/#kotlin.String/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/find-wifi-networks.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/measure/#kotlin.String#kr.bfit.bodyfit.Profile#kr.bfit.bodyfit.WeightUnit?/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/measure.html
-$dokka.location:kr.bfit.bodyfit/Bodyfit/scan/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/scan.html
+$dokka.location:kr.bfit.bodyfit/Bodyfit/scan/#kotlin.Boolean/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/scan.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/startFindWifiNetworks/#kotlin.String#kr.bfit.bodyfit.WifiNetworksListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-find-wifi-networks.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/startMeasure/#kotlin.String#kr.bfit.bodyfit.Profile#kr.bfit.bodyfit.WeightUnit?#kr.bfit.bodyfit.MeasureListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-measure.html
-$dokka.location:kr.bfit.bodyfit/Bodyfit/startScan/#kr.bfit.bodyfit.ScanListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-scan.html
+$dokka.location:kr.bfit.bodyfit/Bodyfit/startScan/#kr.bfit.bodyfit.ScanListener#kotlin.Boolean/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-scan.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/startUpdateFirmware/#kotlin.String#kotlin.String#kotlin.String#kr.bfit.bodyfit.FirmwareUpdateListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-update-firmware.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/updateFirmware/#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/update-firmware.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.BLUETOOTH_OFF///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-b-l-u-e-t-o-o-t-h_-o-f-f/index.html
@@ -108,6 +108,7 @@ $dokka.location:kr.bfit.bodyfit/FoundScale/model/#/PointingToDeclaration/-bodyf
 $dokka.location:kr.bfit.bodyfit/FoundScale/rssi/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/rssi.html
 $dokka.location:kr.bfit.bodyfit/FoundScale/scaleId/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/scale-id.html
 $dokka.location:kr.bfit.bodyfit/FoundScale/toString/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/to-string.html
+$dokka.location:kr.bfit.bodyfit/FoundScale/weightKg/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/weight-kg.html
 $dokka.location:kr.bfit.bodyfit/Imbalance.BALANCED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-imbalance/-b-a-l-a-n-c-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/Imbalance.MARKED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-imbalance/-m-a-r-k-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/Imbalance.SLIGHT///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-imbalance/-s-l-i-g-h-t/index.html

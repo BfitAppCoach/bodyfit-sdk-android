@@ -37,7 +37,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.1.0")
+    implementation("kr.bfit:bodyfit-sdk:1.2.0")
 }
 ```
 
@@ -198,9 +198,10 @@ Compose 의 `viewModel()` 이 팩토리 없이 만들 수 있습니다.
 
 ## 바디핏 찾기
 
-`Bodyfit.scan()` 은 찾은 바디핏을 하나씩 한 번만 내보냅니다. 찾기에는 시간 제한이 없어서, 플로우를
-수집하는 코루틴을 취소할 때까지 계속 찾습니다. `BodyfitError.NOT_FOUND` 는 측정에만 해당하므로, 찾기는 앱이
-직접 멈춰야 합니다. 예를 들어 30초가 지나거나 사용자가 바디핏을 고르면 멈춥니다.
+`Bodyfit.scan()` 은 찾은 바디핏을 하나씩 한 번만 내보냅니다(`reportsWeightChanges = true` 를 넘기면 무게가
+바뀔 때마다 다시 내보냅니다). 찾기에는 시간 제한이 없어서, 플로우를 수집하는 코루틴을 취소할 때까지 계속
+찾습니다. `BodyfitError.NOT_FOUND` 는 측정에만 해당하므로, 찾기는 앱이 직접 멈춰야 합니다. 예를 들어 30초가
+지나거나 사용자가 바디핏을 고르면 멈춥니다.
 
 플로우는 `ViewModel` 에서 수집하세요. 그러면 화면을 돌려도 찾기가 이어지고, 화면을 닫으면 멈춥니다.
 

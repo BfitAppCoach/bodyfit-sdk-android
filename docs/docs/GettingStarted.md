@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.1.0")
+    implementation("kr.bfit:bodyfit-sdk:1.2.0")
 }
 ```
 
@@ -194,9 +194,10 @@ The examples in this guide get the SDK from the application in an `AndroidViewMo
 
 ## Find a scale
 
-`Bodyfit.scan()` emits each scale it finds once. Scanning has no time limit: it continues until you cancel
-the coroutine that collects the flow. `BodyfitError.NOT_FOUND` applies only to measuring, so your app has to
-stop scanning itself — for example, after 30 seconds, or when the person picks a scale.
+`Bodyfit.scan()` emits each scale it finds once, unless you pass `reportsWeightChanges = true`. Scanning has
+no time limit: it continues until you cancel the coroutine that collects the flow. `BodyfitError.NOT_FOUND`
+applies only to measuring, so your app has to stop scanning itself — for example, after 30 seconds, or when
+the person picks a scale.
 
 Collect the flow in a `ViewModel`. Scanning then continues when the screen rotates, and stops when the
 screen closes.
