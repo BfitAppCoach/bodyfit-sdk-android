@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-1.0.1        </div>
+1.1.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -107,7 +107,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Bodyfit</a><span class="delimiter">/</span><a href="../index.html">kr.bfit.bodyfit</a><span class="delimiter">/</span><span class="current">BodyfitError</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Bodyfit</span><wbr></wbr><span><span>Error</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="index.html">BodyfitError</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">BodyfitError</a><span class="token operator">&gt; </span></div><p class="paragraph">An error that stops a scan, a measurement, or reading a stored record.</p><p class="paragraph">It arrives in a <a href="../-bodyfit-exception/index.html">BodyfitException</a>, or through a listener's <code class="lang-kotlin">onFailed</code>. See the &quot;Handling errors&quot; guide for what to tell the person.</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="index.html">BodyfitError</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">BodyfitError</a><span class="token operator">&gt; </span></div><p class="paragraph">An error that stops a scan, a measurement, a Wi-Fi task, or reading a stored record.</p><p class="paragraph">It arrives in a <a href="../-bodyfit-exception/index.html">BodyfitException</a>, or through a listener's <code class="lang-kotlin">onFailed</code>. See the &quot;Handling errors&quot; guide for what to tell the person.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="ENTRY">Entries</button></div>
@@ -199,7 +199,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-d-i-s-c-o-n-n-e-c-t-e-d/index.html">DISCONNECTED</a></div></div><div class="brief "><p class="paragraph">The connection to the scale was lost during the measurement.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-d-i-s-c-o-n-n-e-c-t-e-d/index.html">DISCONNECTED</a></div></div><div class="brief "><p class="paragraph">The connection to the scale was lost during the measurement or Wi-Fi task.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -214,7 +214,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-t-i-m-e-o-u-t/index.html">TIMEOUT</a></div></div><div class="brief "><p class="paragraph">The measurement didn't finish within 90 seconds.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-t-i-m-e-o-u-t/index.html">TIMEOUT</a></div></div><div class="brief "><p class="paragraph">The measurement didn't finish within 90 seconds, or the scale didn't answer in time during a Wi-Fi task.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -229,7 +229,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-b-u-s-y/index.html">BUSY</a></div></div><div class="brief "><p class="paragraph">Another measurement is in progress, or the scale is busy setting up Wi-Fi or updating.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-b-u-s-y/index.html">BUSY</a></div></div><div class="brief "><p class="paragraph">Another measurement or task is in progress, or the scale is busy setting up Wi-Fi or updating.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -309,6 +309,51 @@
               </div>
             </div>
           </div>
+<a data-name="103691897%2FClasslikes%2F-1601268997" anchor-label="WIFI_JOIN_FAILED" id="103691897%2FClasslikes%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-w-i-f-i_-j-o-i-n_-f-a-i-l-e-d/index.html">WIFI_JOIN_FAILED</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="103691897%2FClasslikes%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-w-i-f-i_-j-o-i-n_-f-a-i-l-e-d/index.html">WIFI_JOIN_FAILED</a></div></div><div class="brief "><p class="paragraph">The scale couldn't join the Wi-Fi network. The password may be wrong, the network may be out of range, or the name or password may be too long for the scale.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="809056297%2FClasslikes%2F-1601268997" anchor-label="SERVER_UNREACHABLE" id="809056297%2FClasslikes%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-e-r-v-e-r_-u-n-r-e-a-c-h-a-b-l-e/index.html">SERVER_UNREACHABLE</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="809056297%2FClasslikes%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-s-e-r-v-e-r_-u-n-r-e-a-c-h-a-b-l-e/index.html">SERVER_UNREACHABLE</a></div></div><div class="brief "><p class="paragraph">The scale joined the Wi-Fi network but couldn't reach the Bodyfit server.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-689521735%2FClasslikes%2F-1601268997" anchor-label="LOW_BATTERY" id="-689521735%2FClasslikes%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-l-o-w_-b-a-t-t-e-r-y/index.html">LOW_BATTERY</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-689521735%2FClasslikes%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><div class="block"><a href="-l-o-w_-b-a-t-t-e-r-y/index.html">LOW_BATTERY</a></div></div><div class="brief "><p class="paragraph">The scale's battery is 5% or lower, too low to use Wi-Fi.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div data-togglable="PROPERTY">
@@ -370,13 +415,13 @@
           <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="-i-n-t-e-r-n-a-l_-e-r-r-o-r/index.html#-372974862%2FProperties%2F-1601268997"><span><span>name</span></span></a></div>
+                  <div><a href="-l-o-w_-b-a-t-t-e-r-y/index.html#-372974862%2FProperties%2F-1601268997"><span><span>name</span></span></a></div>
 <span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-372974862%2FProperties%2F-1601268997"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-n-t-e-r-n-a-l_-e-r-r-o-r/index.html#-372974862%2FProperties%2F-1601268997">name</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-l-o-w_-b-a-t-t-e-r-y/index.html#-372974862%2FProperties%2F-1601268997">name</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -385,13 +430,13 @@
           <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="-i-n-t-e-r-n-a-l_-e-r-r-o-r/index.html#-739389684%2FProperties%2F-1601268997"><span><span>ordinal</span></span></a></div>
+                  <div><a href="-l-o-w_-b-a-t-t-e-r-y/index.html#-739389684%2FProperties%2F-1601268997"><span><span>ordinal</span></span></a></div>
 <span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-739389684%2FProperties%2F-1601268997"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-n-t-e-r-n-a-l_-e-r-r-o-r/index.html#-739389684%2FProperties%2F-1601268997">ordinal</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-l-o-w_-b-a-t-t-e-r-y/index.html#-739389684%2FProperties%2F-1601268997">ordinal</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
                 </div>
               </div>
             </div>

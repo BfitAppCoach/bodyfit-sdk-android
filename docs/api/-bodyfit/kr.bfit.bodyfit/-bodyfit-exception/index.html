@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-1.0.1        </div>
+1.1.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -107,7 +107,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Bodyfit</a><span class="delimiter">/</span><a href="../index.html">kr.bfit.bodyfit</a><span class="delimiter">/</span><span class="current">BodyfitException</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Bodyfit</span><wbr></wbr><span><span>Exception</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">BodyfitException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>error<span class="token operator">: </span><a href="../-bodyfit-error/index.html">BodyfitError</a></span></span><span class="token punctuation">)</span> : <a href="https://developer.android.com/reference/kotlin/java/lang/Exception.html">Exception</a></div><p class="paragraph">Thrown when a scan, a measurement, or reading a stored record fails.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">try {<br>    bodyfit.measure(scaleId, profile).collect { event -&gt; handle(event) }<br>} catch (exception: BodyfitException) {<br>    showError(exception.error)<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">BodyfitException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>error<span class="token operator">: </span><a href="../-bodyfit-error/index.html">BodyfitError</a></span></span><span class="token punctuation">)</span> : <a href="https://developer.android.com/reference/kotlin/java/lang/Exception.html">Exception</a></div><p class="paragraph">Thrown when a scan, a measurement, a Wi-Fi task, or reading a stored record fails.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">try {<br>    bodyfit.measure(scaleId, profile).collect { event -&gt; handle(event) }<br>} catch (exception: BodyfitException) {<br>    showError(exception.error)<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>

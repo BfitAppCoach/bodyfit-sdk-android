@@ -13,7 +13,8 @@ Before you scan, request the Bluetooth permissions; the SDK doesn't request them
 2. [Showing Measurement Progress](ShowingMeasurementProgress.md) — guide the person with phases and the live weight.
 3. [Storing and Recalculating Results](StoringAndRecalculatingResults.md) — keep sealed records and calculate them again.
 4. [Handling Errors](HandlingErrors.md) — tell the person what went wrong and what to do next.
-5. [Using the SDK from Java](UsingFromJava.md) — use the listener API from an app written in Java.
+5. [Updating Firmware](UpdatingFirmware.md) — have the scale update its own firmware over Wi-Fi.
+6. [Using the SDK from Java](UsingFromJava.md) — use the listener API from an app written in Java.
 
 ## API reference
 

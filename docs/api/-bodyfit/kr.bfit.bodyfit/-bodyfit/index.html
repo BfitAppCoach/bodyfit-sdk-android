@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-1.0.1        </div>
+1.1.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -107,7 +107,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Bodyfit</a><span class="delimiter">/</span><a href="../index.html">kr.bfit.bodyfit</a><span class="delimiter">/</span><span class="current">Bodyfit</span></div>
   <div class="cover ">
     <h1 class="cover"><span><span>Bodyfit</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Bodyfit</a></div><p class="paragraph">An object that finds Bodyfit scales, measures body composition, and recalculates stored results.</p><p class="paragraph">Create one <code class="lang-kotlin">Bodyfit</code> and keep it while your app uses the scale. Use <a href="scan.html">scan</a> and <a href="measure.html">measure</a> with coroutines, or <a href="start-scan.html">startScan</a> and <a href="start-measure.html">startMeasure</a> with listeners.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val bodyfit = Bodyfit(context)<br><br>// Find a scale. first() stops scanning after the first scale.<br>val scale = bodyfit.scan().first()<br><br>// Measure.<br>val profile = Profile(heightCm = 172, age = 35, sex = Sex.MALE)<br>bodyfit.measure(scale.scaleId, profile).collect { event -&gt;<br>    if (event is MeasureEvent.Done) {<br>        println(event.result)<br>        save(event.record)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Bluetooth permissions</h3><p class="paragraph">The SDK declares the permissions it needs in its manifest, but it doesn't request them. Request them before you scan or measure:</p><ul><li><p class="paragraph">Android 12 and later: <code class="lang-kotlin">BLUETOOTH_SCAN</code> and <code class="lang-kotlin">BLUETOOTH_CONNECT</code>.</p></li><li><p class="paragraph">Android 11 and earlier: <code class="lang-kotlin">ACCESS_FINE_LOCATION</code>. Location must also be turned on, or scanning fails with <a href="../-bodyfit-error/-l-o-c-a-t-i-o-n_-o-f-f/index.html">BodyfitError.LOCATION_OFF</a>.</p></li></ul><p class="paragraph">The SDK's manifest limits the location permissions to Android 11 and earlier and marks <code class="lang-kotlin">BLUETOOTH_SCAN</code> as <code class="lang-kotlin">neverForLocation</code>. If your app uses location itself, see &quot;If your app uses location itself&quot; in the Getting Started guide.</p><h3 class="">Limitations</h3><ul><li><p class="paragraph">Scanning works only while your app is in the foreground, because the scale doesn't advertise a service UUID.</p></li><li><p class="paragraph">One measurement runs at a time. Starting another fails with <a href="../-bodyfit-error/-b-u-s-y/index.html">BodyfitError.BUSY</a>.</p></li></ul></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Bodyfit</a></div><p class="paragraph">An object that finds Bodyfit scales, measures body composition, and recalculates stored results.</p><p class="paragraph">Create one <code class="lang-kotlin">Bodyfit</code> and keep it while your app uses the scale. Use <a href="scan.html">scan</a> and <a href="measure.html">measure</a> with coroutines, or <a href="start-scan.html">startScan</a> and <a href="start-measure.html">startMeasure</a> with listeners.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val bodyfit = Bodyfit(context)<br><br>// Find a scale. first() stops scanning after the first scale.<br>val scale = bodyfit.scan().first()<br><br>// Measure.<br>val profile = Profile(heightCm = 172, age = 35, sex = Sex.MALE)<br>bodyfit.measure(scale.scaleId, profile).collect { event -&gt;<br>    if (event is MeasureEvent.Done) {<br>        println(event.result)<br>        save(event.record)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Bluetooth permissions</h3><p class="paragraph">The SDK declares the permissions it needs in its manifest, but it doesn't request them. Request them before you scan or measure:</p><ul><li><p class="paragraph">Android 12 and later: <code class="lang-kotlin">BLUETOOTH_SCAN</code> and <code class="lang-kotlin">BLUETOOTH_CONNECT</code>.</p></li><li><p class="paragraph">Android 11 and earlier: <code class="lang-kotlin">ACCESS_FINE_LOCATION</code>. Location must also be turned on, or scanning fails with <a href="../-bodyfit-error/-l-o-c-a-t-i-o-n_-o-f-f/index.html">BodyfitError.LOCATION_OFF</a>.</p></li></ul><p class="paragraph">The SDK's manifest limits the location permissions to Android 11 and earlier and marks <code class="lang-kotlin">BLUETOOTH_SCAN</code> as <code class="lang-kotlin">neverForLocation</code>. If your app uses location itself, see &quot;If your app uses location itself&quot; in the Getting Started guide.</p><h3 class="">Limitations</h3><ul><li><p class="paragraph">Scanning works only while your app is in the foreground, because the scale doesn't advertise a service UUID.</p></li><li><p class="paragraph">One measurement or Wi-Fi task runs at a time. Starting another fails with <a href="../-bodyfit-error/-b-u-s-y/index.html">BodyfitError.BUSY</a>.</p></li></ul></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -167,6 +167,21 @@
               </div>
             </div>
           </div>
+<a data-name="-1210198286%2FFunctions%2F-1601268997" anchor-label="findWifiNetworks" id="-1210198286%2FFunctions%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="find-wifi-networks.html"><span>find</span><wbr></wbr><span>Wifi</span><wbr></wbr><span><span>Networks</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1210198286%2FFunctions%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="find-wifi-networks.html"><span class="token function">findWifiNetworks</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scaleId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-wifi-network/index.html">WifiNetwork</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Finds the Wi-Fi networks that the scale can join.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="-1873827659%2FFunctions%2F-1601268997" anchor-label="measure" id="-1873827659%2FFunctions%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
             <div class="main-subrow keyValue ">
@@ -197,6 +212,21 @@
               </div>
             </div>
           </div>
+<a data-name="1056440054%2FFunctions%2F-1601268997" anchor-label="startFindWifiNetworks" id="1056440054%2FFunctions%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-find-wifi-networks.html"><span>start</span><wbr></wbr><span>Find</span><wbr></wbr><span>Wifi</span><wbr></wbr><span><span>Networks</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1056440054%2FFunctions%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">fun </span><a href="start-find-wifi-networks.html"><span class="token function">startFindWifiNetworks</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scaleId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">listener<span class="token operator">: </span><a href="../-wifi-networks-listener/index.html">WifiNetworksListener</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-bodyfit-task/index.html">BodyfitTask</a></div><div class="brief "><p class="paragraph">Starts finding the Wi-Fi networks that the scale can join and reports them to a listener.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="-1200724117%2FFunctions%2F-1601268997" anchor-label="startMeasure" id="-1200724117%2FFunctions%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
             <div class="main-subrow keyValue ">
@@ -223,6 +253,36 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">fun </span><a href="start-scan.html"><span class="token function">startScan</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">listener<span class="token operator">: </span><a href="../-scan-listener/index.html">ScanListener</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-bodyfit-task/index.html">BodyfitTask</a></div><div class="brief "><p class="paragraph">Starts scanning for Bodyfit scales and reports them to a listener.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1885567983%2FFunctions%2F-1601268997" anchor-label="startUpdateFirmware" id="-1885567983%2FFunctions%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-update-firmware.html"><span>start</span><wbr></wbr><span>Update</span><wbr></wbr><span><span>Firmware</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1885567983%2FFunctions%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">fun </span><a href="start-update-firmware.html"><span class="token function">startUpdateFirmware</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scaleId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">ssid<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">password<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">listener<span class="token operator">: </span><a href="../-firmware-update-listener/index.html">FirmwareUpdateListener</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-bodyfit-task/index.html">BodyfitTask</a></div><div class="brief "><p class="paragraph">Starts updating the scale's firmware over Wi-Fi and reports to a listener when the scale has started.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="199930317%2FFunctions%2F-1601268997" anchor-label="updateFirmware" id="199930317%2FFunctions%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-firmware.html"><span>update</span><wbr></wbr><span><span>Firmware</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="199930317%2FFunctions%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="update-firmware.html"><span class="token function">updateFirmware</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scaleId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">ssid<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">password<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Starts updating the scale's firmware over Wi-Fi.</p></div></div></div>
                 </div>
               </div>
             </div>

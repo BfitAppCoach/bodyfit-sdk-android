@@ -571,15 +571,21 @@ final class ErrorMessages {
             case NOT_FOUND:
                 return "Step on the scale briefly to turn it on, then try again.";
             case DISCONNECTED:
-                return "Stay close to the scale and measure again.";
+                return "Stay close to the scale and try again.";
             case SCALE_POWERED_OFF:
                 return "Step on the scale as soon as it turns on, and stay on until the result appears.";
             case OVERLOADED:
                 return "The weight is over the scale's limit.";
             case TIMEOUT:
-                return "Measure again.";
+                return "Try again.";
             case BUSY:
                 return "Wait a moment and try again.";
+            case WIFI_JOIN_FAILED:
+                return "Check the Wi-Fi password and try again near the router.";
+            case SERVER_UNREACHABLE:
+                return "Check that the Wi-Fi network is connected to the internet.";
+            case LOW_BATTERY:
+                return "Charge the scale and try again.";
             case INVALID_RECORD:
                 return "This record can't be read.";
             case UNSUPPORTED_RECORD_VERSION:

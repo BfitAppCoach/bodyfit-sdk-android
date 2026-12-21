@@ -568,15 +568,21 @@ final class ErrorMessages {
             case NOT_FOUND:
                 return "바디핏에 잠깐 올라서서 켠 뒤 다시 시도해 주세요.";
             case DISCONNECTED:
-                return "바디핏 가까이에서 다시 측정해 주세요.";
+                return "바디핏 가까이에서 다시 시도해 주세요.";
             case SCALE_POWERED_OFF:
                 return "바디핏이 켜지면 바로 올라서고, 결과가 나올 때까지 내려오지 마세요.";
             case OVERLOADED:
                 return "바디핏이 측정할 수 있는 체중을 넘었습니다.";
             case TIMEOUT:
-                return "다시 측정해 주세요.";
+                return "다시 시도해 주세요.";
             case BUSY:
                 return "잠시 뒤에 다시 시도해 주세요.";
+            case WIFI_JOIN_FAILED:
+                return "Wi-Fi 비밀번호를 확인하고 공유기 가까이에서 다시 시도해 주세요.";
+            case SERVER_UNREACHABLE:
+                return "인터넷에 연결된 Wi-Fi 인지 확인해 주세요.";
+            case LOW_BATTERY:
+                return "바디핏을 충전한 뒤 다시 시도해 주세요.";
             case INVALID_RECORD:
                 return "이 기록은 읽을 수 없습니다.";
             case UNSUPPORTED_RECORD_VERSION:

@@ -38,10 +38,14 @@ $dokka.location:kr.bfit.bodyfit/Bodyfit.Companion/sdkVersion/#/PointingToDeclara
 $dokka.location:kr.bfit.bodyfit/Bodyfit///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/index.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/Bodyfit/#android.content.Context#java.util.concurrent.Executor/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/-bodyfit.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/calculate/#kr.bfit.bodyfit.SealedRecord#kr.bfit.bodyfit.Profile/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/calculate.html
+$dokka.location:kr.bfit.bodyfit/Bodyfit/findWifiNetworks/#kotlin.String/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/find-wifi-networks.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/measure/#kotlin.String#kr.bfit.bodyfit.Profile#kr.bfit.bodyfit.WeightUnit?/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/measure.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/scan/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/scan.html
+$dokka.location:kr.bfit.bodyfit/Bodyfit/startFindWifiNetworks/#kotlin.String#kr.bfit.bodyfit.WifiNetworksListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-find-wifi-networks.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/startMeasure/#kotlin.String#kr.bfit.bodyfit.Profile#kr.bfit.bodyfit.WeightUnit?#kr.bfit.bodyfit.MeasureListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-measure.html
 $dokka.location:kr.bfit.bodyfit/Bodyfit/startScan/#kr.bfit.bodyfit.ScanListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-scan.html
+$dokka.location:kr.bfit.bodyfit/Bodyfit/startUpdateFirmware/#kotlin.String#kotlin.String#kotlin.String#kr.bfit.bodyfit.FirmwareUpdateListener/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/start-update-firmware.html
+$dokka.location:kr.bfit.bodyfit/Bodyfit/updateFirmware/#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit/update-firmware.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.BLUETOOTH_OFF///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-b-l-u-e-t-o-o-t-h_-o-f-f/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.BUSY///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-b-u-s-y/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.CONNECTION_FAILED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-c-o-n-n-e-c-t-i-o-n_-f-a-i-l-e-d/index.html
@@ -49,12 +53,15 @@ $dokka.location:kr.bfit.bodyfit/BodyfitError.DISCONNECTED///PointingToDeclaratio
 $dokka.location:kr.bfit.bodyfit/BodyfitError.INTERNAL_ERROR///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-i-n-t-e-r-n-a-l_-e-r-r-o-r/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.INVALID_RECORD///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-i-n-v-a-l-i-d_-r-e-c-o-r-d/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.LOCATION_OFF///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-l-o-c-a-t-i-o-n_-o-f-f/index.html
+$dokka.location:kr.bfit.bodyfit/BodyfitError.LOW_BATTERY///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-l-o-w_-b-a-t-t-e-r-y/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.NOT_FOUND///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-n-o-t_-f-o-u-n-d/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.OVERLOADED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-o-v-e-r-l-o-a-d-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.PERMISSION_DENIED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-p-e-r-m-i-s-s-i-o-n_-d-e-n-i-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.SCALE_POWERED_OFF///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-s-c-a-l-e_-p-o-w-e-r-e-d_-o-f-f/index.html
+$dokka.location:kr.bfit.bodyfit/BodyfitError.SERVER_UNREACHABLE///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-s-e-r-v-e-r_-u-n-r-e-a-c-h-a-b-l-e/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.TIMEOUT///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-t-i-m-e-o-u-t/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError.UNSUPPORTED_RECORD_VERSION///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-u-n-s-u-p-p-o-r-t-e-d_-r-e-c-o-r-d_-v-e-r-s-i-o-n/index.html
+$dokka.location:kr.bfit.bodyfit/BodyfitError.WIFI_JOIN_FAILED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-bodyfit-error/-w-i-f-i_-j-o-i-n_-f-a-i-l-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit-error/index.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError/entries/#/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit-error/entries.html
 $dokka.location:kr.bfit.bodyfit/BodyfitError/valueOf/#kotlin.String/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-bodyfit-error/value-of.html
@@ -90,6 +97,9 @@ $dokka.location:kr.bfit.bodyfit/CalculationOutcome.Success/hashCode/#/PointingTo
 $dokka.location:kr.bfit.bodyfit/CalculationOutcome.Success/result/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-calculation-outcome/-success/result.html
 $dokka.location:kr.bfit.bodyfit/CalculationOutcome.Success/toString/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-calculation-outcome/-success/to-string.html
 $dokka.location:kr.bfit.bodyfit/CalculationOutcome///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-calculation-outcome/index.html
+$dokka.location:kr.bfit.bodyfit/FirmwareUpdateListener///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-firmware-update-listener/index.html
+$dokka.location:kr.bfit.bodyfit/FirmwareUpdateListener/onFailed/#kr.bfit.bodyfit.BodyfitError/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-firmware-update-listener/on-failed.html
+$dokka.location:kr.bfit.bodyfit/FirmwareUpdateListener/onStarted/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-firmware-update-listener/on-started.html
 $dokka.location:kr.bfit.bodyfit/FoundScale///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/index.html
 $dokka.location:kr.bfit.bodyfit/FoundScale/batteryLevel/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/battery-level.html
 $dokka.location:kr.bfit.bodyfit/FoundScale/equals/#kotlin.Any?/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/equals.html
@@ -267,4 +277,13 @@ $dokka.location:kr.bfit.bodyfit/WeightUnit///PointingToDeclaration/-bodyfit/kr.
 $dokka.location:kr.bfit.bodyfit/WeightUnit/entries/#/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-weight-unit/entries.html
 $dokka.location:kr.bfit.bodyfit/WeightUnit/valueOf/#kotlin.String/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-weight-unit/value-of.html
 $dokka.location:kr.bfit.bodyfit/WeightUnit/values/#/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-weight-unit/values.html
+$dokka.location:kr.bfit.bodyfit/WifiNetwork///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-network/index.html
+$dokka.location:kr.bfit.bodyfit/WifiNetwork/equals/#kotlin.Any?/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-network/equals.html
+$dokka.location:kr.bfit.bodyfit/WifiNetwork/hashCode/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-network/hash-code.html
+$dokka.location:kr.bfit.bodyfit/WifiNetwork/rssi/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-network/rssi.html
+$dokka.location:kr.bfit.bodyfit/WifiNetwork/ssid/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-network/ssid.html
+$dokka.location:kr.bfit.bodyfit/WifiNetwork/toString/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-network/to-string.html
+$dokka.location:kr.bfit.bodyfit/WifiNetworksListener///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-networks-listener/index.html
+$dokka.location:kr.bfit.bodyfit/WifiNetworksListener/onFailed/#kr.bfit.bodyfit.BodyfitError/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-networks-listener/on-failed.html
+$dokka.location:kr.bfit.bodyfit/WifiNetworksListener/onFound/#kotlin.collections.List[kr.bfit.bodyfit.WifiNetwork]/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-wifi-networks-listener/on-found.html
 kr.bfit.bodyfit

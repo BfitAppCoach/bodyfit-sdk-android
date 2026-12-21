@@ -15,8 +15,9 @@ the scan or measurement just stops: no `BodyfitException` is thrown, and no list
 
 ## Respond to Bodyfit errors
 
-Flows throw a `BodyfitException` whose `error` tells what happened. Listeners receive the same error through
-`ScanListener.onFailed` and `MeasureListener.onFailed`.
+Flows, `findWifiNetworks()`, and `updateFirmware()` throw a `BodyfitException` whose `error` tells what happened.
+Listeners receive the same error through `ScanListener.onFailed`, `MeasureListener.onFailed`,
+`WifiNetworksListener.onFailed`, and `FirmwareUpdateListener.onFailed`.
 
 | Error | When it happens | What to tell the person |
 |---|---|---|
@@ -25,11 +26,14 @@ Flows throw a `BodyfitException` whose `error` tells what happened. Listeners re
 | `LOCATION_OFF` | Location is turned off, on Android 11 and earlier. | Turn on location. |
 | `NOT_FOUND` | The scale wasn't found within 30 seconds. It has been off for more than about 10 minutes, its battery is low, or it's too far away. | Step on the scale briefly to turn it on, then try again. If it doesn't turn on, charge it. |
 | `CONNECTION_FAILED` | The scale was found but couldn't be connected to within 10 seconds. | Try again. |
-| `DISCONNECTED` | The connection was lost during the measurement. | Stay close to the scale and measure again. |
+| `DISCONNECTED` | The connection was lost during the measurement, or while finding Wi-Fi networks or starting a firmware update. | Stay close to the scale and try again. |
 | `SCALE_POWERED_OFF` | The scale turned off before the measurement finished. Nobody stepped on within about 10 seconds, or the person stepped off before the weight settled. | Step on the scale as soon as it turns on, and stay on until the result appears. |
 | `OVERLOADED` | The weight went over 182.5 kg during the measurement, and the scale turned off. | The weight is over the scale's limit. |
-| `TIMEOUT` | The measurement didn't finish within 90 seconds. | Measure again. |
-| `BUSY` | Another measurement is in progress, or the scale is setting up Wi-Fi or updating. | Wait a moment and try again. |
+| `TIMEOUT` | The measurement didn't finish within 90 seconds, or the scale didn't answer in time while finding Wi-Fi networks or starting a firmware update. | Try again. |
+| `BUSY` | Another measurement, Wi-Fi network search, or firmware update start is in progress, or the scale is setting up Wi-Fi or updating. | Wait a moment and try again. |
+| `WIFI_JOIN_FAILED` | The scale couldn't join the Wi-Fi network. The password is wrong, the router is too far away, or the name or password is too long (up to 32 bytes for the name and 63 bytes for the password). | Check the Wi-Fi password and try again near the router. |
+| `SERVER_UNREACHABLE` | The scale joined the Wi-Fi network but couldn't reach the Bodyfit server. | Check that the Wi-Fi network is connected to the internet. |
+| `LOW_BATTERY` | The scale's battery is 5% or lower. | Charge the scale and try again. |
 | `INVALID_RECORD` | Only when you restore a `SealedRecord`: the stored bytes are damaged or were changed. | This record can't be read. |
 | `UNSUPPORTED_RECORD_VERSION` | Only when you restore a `SealedRecord`: a newer version of the SDK made it. | Update the app to read this record. |
 | `INTERNAL_ERROR` | An unexpected error occurred inside the SDK. | Try again. |
