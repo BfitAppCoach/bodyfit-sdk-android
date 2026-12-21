@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.2.0")
+    implementation("kr.bfit:bodyfit-sdk:1.3.0")
 }
 ```
 
@@ -372,6 +372,7 @@ The SDK doesn't name metrics or levels. Name them in your app, in the languages 
 |---|---|---|
 | Metrics | `metrics` | All 27 metrics. Each `MetricValue` has `value`, `bounds`, `levelIndex`, `level`, and `levels`. |
 | Body type | `bodyType` | One of nine body types, judged from body fat percent and muscle mass. |
+| Health assessment | `healthAssessment` | One of five assessments, judged from the body score. |
 | Daily calories | `dailyCalorieKcal` | The recommended daily calorie intake, in kcal. |
 | Segments | `segments.leftArm`, `segments.rightArm`, `segments.trunk`, `segments.leftLeg`, `segments.rightLeg` | The `fat` and `muscle` of each body segment. Each has `kg`, `percentOfStandard`, and `level`. |
 | Balance | `segments.balance` | Six values: `muscleArms`, `muscleLegs`, `muscleUpperLower`, `fatArms`, `fatLegs`, and `fatUpperLower`. |
@@ -386,6 +387,9 @@ A few things to know when you show them:
 - Each value is rounded to its metric's `decimalPlaces`. Show it with that many decimal places, as
   `format()` does in the example below.
 - The `WEIGHT` metric has the same value as `SealedRecord.weightKg`.
+- `healthAssessment` is judged from the value of the `BODY_SCORE` metric, but its ranges differ from that
+  metric's `levels`: a score on a boundary falls in the lower range. A score of 70 is `SUBHEALTHY`, while
+  the metric's `level` is `FAIR`.
 - A segment's `percentOfStandard` compares its mass with a standard amount that the SDK works out for this
   person. 100 means the mass equals the standard amount. Segments have a `level`, but no `bounds`.
 - Balance tells how far two sides differ, not which side is larger. `muscleUpperLower` and `fatUpperLower`
@@ -410,6 +414,7 @@ fun ResultDetails(result: BodyResult) {
             Text("${nameOf(metric)}: ${format(metric, value)}$level")
         }
         Text("Body type: ${nameOf(result.bodyType)}")
+        Text("Health: ${nameOf(result.healthAssessment)}")
         Text("Daily calories: ${result.dailyCalorieKcal} kcal")
 
         val segments = result.segments

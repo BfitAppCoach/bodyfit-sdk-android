@@ -37,7 +37,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.2.0")
+    implementation("kr.bfit:bodyfit-sdk:1.3.0")
 }
 ```
 
@@ -375,6 +375,7 @@ SDK 는 지표나 판정의 이름을 주지 않습니다. 앱이 지원하는 �
 |---|---|---|
 | 지표 | `metrics` | 27개 지표 전부. `MetricValue` 마다 `value`, `bounds`, `levelIndex`, `level`, `levels` 가 있습니다. |
 | 체형 | `bodyType` | 체지방률과 근육량으로 판정한 아홉 가지 체형 중 하나. |
+| 건강 평가 | `healthAssessment` | 체성분 점수로 판정한 다섯 가지 평가 중 하나. |
 | 하루 권장 열량 | `dailyCalorieKcal` | 하루 권장 섭취 열량(kcal). |
 | 부위 | `segments.leftArm`, `segments.rightArm`, `segments.trunk`, `segments.leftLeg`, `segments.rightLeg` | 부위마다 `fat` 과 `muscle`. 각각 `kg`, `percentOfStandard`, `level` 이 있습니다. |
 | 균형 | `segments.balance` | 여섯 값: `muscleArms`, `muscleLegs`, `muscleUpperLower`, `fatArms`, `fatLegs`, `fatUpperLower`. |
@@ -389,6 +390,8 @@ SDK 는 지표나 판정의 이름을 주지 않습니다. 앱이 지원하는 �
 - 값은 지표의 `decimalPlaces` 자릿수로 반올림돼 있습니다. 아래 예제의 `format()` 처럼 그 자릿수만큼
   소수를 보여 주세요.
 - `WEIGHT` 지표의 값은 `SealedRecord.weightKg` 와 같습니다.
+- `healthAssessment` 는 `BODY_SCORE` 지표의 값으로 판정하지만, 칸은 그 지표의 `levels` 와 다릅니다.
+  경계에 걸친 점수는 아래 칸에 듭니다. 점수 70 은 `SUBHEALTHY` 이고, 지표의 `level` 은 `FAIR` 입니다.
 - 부위의 `percentOfStandard` 는 그 부위의 양을 SDK 가 이 사용자에 맞춰 정한 표준량과 비교한 값입니다.
   100 이면 표준량과 같습니다. 부위에는 `level` 은 있지만 `bounds` 는 없습니다.
 - 균형은 두 쪽이 얼마나 차이 나는지를 알려 주며, 어느 쪽이 더 큰지는 알려 주지 않습니다.
@@ -414,6 +417,7 @@ fun ResultDetails(result: BodyResult) {
             Text("${nameOf(metric)}: ${format(metric, value)}$level")
         }
         Text("체형: ${nameOf(result.bodyType)}")
+        Text("건강 평가: ${nameOf(result.healthAssessment)}")
         Text("하루 권장 열량: ${result.dailyCalorieKcal} kcal")
 
         val segments = result.segments

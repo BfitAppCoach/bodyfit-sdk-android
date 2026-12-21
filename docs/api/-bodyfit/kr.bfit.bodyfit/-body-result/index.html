@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-1.2.0        </div>
+1.3.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -107,7 +107,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Bodyfit</a><span class="delimiter">/</span><a href="../index.html">kr.bfit.bodyfit</a><span class="delimiter">/</span><span class="current">BodyResult</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Body</span><wbr></wbr><span><span>Result</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">BodyResult</a></div><p class="paragraph">The body composition result of one measurement.</p><p class="paragraph">A result has every metric with its judgment, the fat and muscle of each body segment, the body type, and weight goals.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val fat = result.metrics.getValue(Metric.FAT_PERCENT)<br>fatText.text = &quot;%.1f %%&quot;.format(fat.value)<br>fatLevelText.text = fat.level?.let(::describe) // describe is your app's own function.</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">BodyResult</a></div><p class="paragraph">The body composition result of one measurement.</p><p class="paragraph">A result has every metric with its judgment, the fat and muscle of each body segment, the body type, the health assessment, and weight goals.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val fat = result.metrics.getValue(Metric.FAT_PERCENT)<br>fatText.text = &quot;%.1f %%&quot;.format(fat.value)<br>fatLevelText.text = fat.level?.let(::describe) // describe is your app's own function.</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -140,6 +140,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="daily-calorie-kcal.html">dailyCalorieKcal</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The recommended daily calorie intake, in kcal.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-3178777%2FProperties%2F-1601268997" anchor-label="healthAssessment" id="-3178777%2FProperties%2F-1601268997" data-filterable-set=":bodyfit/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":bodyfit/release" data-filterable-set=":bodyfit/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="health-assessment.html"><span>health</span><wbr></wbr><span><span>Assessment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-3178777%2FProperties%2F-1601268997"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":bodyfit/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="health-assessment.html">healthAssessment</a><span class="token operator">: </span><a href="../-health-assessment/index.html">HealthAssessment</a></div><div class="brief "><p class="paragraph">The overall health assessment, judged from the body score.</p></div></div></div>
                 </div>
               </div>
             </div>

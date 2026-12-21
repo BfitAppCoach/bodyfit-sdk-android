@@ -16,6 +16,7 @@ $dokka.location:kr.bfit.bodyfit/BodyResult/bodyType/#/PointingToDeclaration/-bo
 $dokka.location:kr.bfit.bodyfit/BodyResult/dailyCalorieKcal/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/daily-calorie-kcal.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/equals/#kotlin.Any?/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/equals.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/hashCode/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/hash-code.html
+$dokka.location:kr.bfit.bodyfit/BodyResult/healthAssessment/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/health-assessment.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/metrics/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/metrics.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/segments/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/segments.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/targets/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/targets.html
@@ -109,6 +110,15 @@ $dokka.location:kr.bfit.bodyfit/FoundScale/rssi/#/PointingToDeclaration/-bodyfi
 $dokka.location:kr.bfit.bodyfit/FoundScale/scaleId/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/scale-id.html
 $dokka.location:kr.bfit.bodyfit/FoundScale/toString/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/to-string.html
 $dokka.location:kr.bfit.bodyfit/FoundScale/weightKg/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-found-scale/weight-kg.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment.AT_RISK///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-health-assessment/-a-t_-r-i-s-k/index.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment.FAIR///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-health-assessment/-f-a-i-r/index.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment.GOOD///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-health-assessment/-g-o-o-d/index.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment.SUBHEALTHY///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-health-assessment/-s-u-b-h-e-a-l-t-h-y/index.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment.VERY_GOOD///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-health-assessment/-v-e-r-y_-g-o-o-d/index.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-health-assessment/index.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment/entries/#/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-health-assessment/entries.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment/valueOf/#kotlin.String/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-health-assessment/value-of.html
+$dokka.location:kr.bfit.bodyfit/HealthAssessment/values/#/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-health-assessment/values.html
 $dokka.location:kr.bfit.bodyfit/Imbalance.BALANCED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-imbalance/-b-a-l-a-n-c-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/Imbalance.MARKED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-imbalance/-m-a-r-k-e-d/index.html
 $dokka.location:kr.bfit.bodyfit/Imbalance.SLIGHT///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-imbalance/-s-l-i-g-h-t/index.html
