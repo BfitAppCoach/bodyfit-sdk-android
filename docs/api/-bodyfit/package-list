@@ -17,6 +17,7 @@ $dokka.location:kr.bfit.bodyfit/BodyResult/dailyCalorieKcal/#/PointingToDeclarat
 $dokka.location:kr.bfit.bodyfit/BodyResult/equals/#kotlin.Any?/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/equals.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/hashCode/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/hash-code.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/healthAssessment/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/health-assessment.html
+$dokka.location:kr.bfit.bodyfit/BodyResult/heartRate/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/heart-rate.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/metrics/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/metrics.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/segments/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/segments.html
 $dokka.location:kr.bfit.bodyfit/BodyResult/targets/#/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-body-result/targets.html
@@ -137,6 +138,7 @@ $dokka.location:kr.bfit.bodyfit/Level.OBESE_2///PointingToDeclaration/{"org.jetb
 $dokka.location:kr.bfit.bodyfit/Level.OBESE_3///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-level/-o-b-e-s-e_3/index.html
 $dokka.location:kr.bfit.bodyfit/Level.POOR///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-level/-p-o-o-r/index.html
 $dokka.location:kr.bfit.bodyfit/Level.PRE_OBESE///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-level/-p-r-e_-o-b-e-s-e/index.html
+$dokka.location:kr.bfit.bodyfit/Level.VERY_HIGH///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-bodyfit/kr.bfit.bodyfit/-level/-v-e-r-y_-h-i-g-h/index.html
 $dokka.location:kr.bfit.bodyfit/Level///PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-level/index.html
 $dokka.location:kr.bfit.bodyfit/Level/entries/#/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-level/entries.html
 $dokka.location:kr.bfit.bodyfit/Level/valueOf/#kotlin.String/companion/PointingToDeclaration/-bodyfit/kr.bfit.bodyfit/-level/value-of.html

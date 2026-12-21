@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("kr.bfit:bodyfit-sdk:1.3.0")
+    implementation("kr.bfit:bodyfit-sdk:1.4.0")
 }
 ```
 
@@ -345,8 +345,9 @@ always in kilograms.
 A `BodyResult` has all 27 metrics in `BodyResult.metrics`, including the weight. Every metric is always present,
 so you can read each one with `getValue`.
 
-Heart rate isn't a body composition metric, so it's in the record: `SealedRecord.heartRateBeatsPerMinute`. The scale measures
-heart rate last, while the person keeps holding the handle. If it didn't finish, the value is `null`.
+Heart rate isn't a body composition metric. `BodyResult.heartRate` has it with its judgment, and the record has the
+number alone: `SealedRecord.heartRateBeatsPerMinute`. The scale measures heart rate last, while the person keeps
+holding the handle. If it didn't finish, both are `null`.
 
 ```kotlin
 @Composable
@@ -371,6 +372,7 @@ The SDK doesn't name metrics or levels. Name them in your app, in the languages 
 | Part | Property | What it has |
 |---|---|---|
 | Metrics | `metrics` | All 27 metrics. Each `MetricValue` has `value`, `bounds`, `levelIndex`, `level`, and `levels`. |
+| Heart rate | `heartRate` | A `MetricValue` with the heart rate in beats per minute and its judgment. `null` when it wasn't measured. |
 | Body type | `bodyType` | One of nine body types, judged from body fat percent and muscle mass. |
 | Health assessment | `healthAssessment` | One of five assessments, judged from the body score. |
 | Daily calories | `dailyCalorieKcal` | The recommended daily calorie intake, in kcal. |
@@ -378,15 +380,14 @@ The SDK doesn't name metrics or levels. Name them in your app, in the languages 
 | Balance | `segments.balance` | Six values: `muscleArms`, `muscleLegs`, `muscleUpperLower`, `fatArms`, `fatLegs`, and `fatUpperLower`. |
 | Weight goals | `targets` | `idealWeightKg`, `targetWeightKg`, `weightChangeKg`, `fatChangeKg`, and `muscleChangeKg`. |
 
-The heart rate isn't in the result. It's in the record, as described above.
-
 A few things to know when you show them:
 
 - `Metric.unit` is an empty string for six metrics: `BMI`, `VISCERAL_FAT`, `BODY_AGE`, `BODY_SCORE`,
   `WAIST_HIP_RATIO`, and `SKELETAL_MUSCLE_INDEX`. Don't add a space after the number for them.
 - Each value is rounded to its metric's `decimalPlaces`. Show it with that many decimal places, as
   `format()` does in the example below.
-- The `WEIGHT` metric has the same value as `SealedRecord.weightKg`.
+- The `WEIGHT` metric has the same value as `SealedRecord.weightKg`, and `heartRate` has the same value as
+  `SealedRecord.heartRateBeatsPerMinute`.
 - `healthAssessment` is judged from the value of the `BODY_SCORE` metric, but its ranges differ from that
   metric's `levels`: a score on a boundary falls in the lower range. A score of 70 is `SUBHEALTHY`, while
   the metric's `level` is `FAIR`.
@@ -415,6 +416,10 @@ fun ResultDetails(result: BodyResult) {
         }
         Text("Body type: ${nameOf(result.bodyType)}")
         Text("Health: ${nameOf(result.healthAssessment)}")
+        result.heartRate?.let { heartRate ->
+            val level = heartRate.level?.let { " (${nameOf(it)})" } ?: ""
+            Text("Heart rate: ${heartRate.value.toInt()} bpm$level")
+        }
         Text("Daily calories: ${result.dailyCalorieKcal} kcal")
 
         val segments = result.segments
